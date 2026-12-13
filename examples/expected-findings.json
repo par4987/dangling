@@ -1,0 +1,141 @@
+{
+  "room": "examples/data-room",
+  "version": 1,
+  "note": "Ground truth for the sample data room. A finding matches an item when EVERY group in `match` is satisfied by its text (title + detail + referenced_name + evidence quotes, lower-cased); each group is a list of alternatives.",
+  "findings": [
+    {
+      "id": "GT-01",
+      "kind": "dangling_reference",
+      "severity": "high",
+      "title": "Exhibit F (Transition Services Agreement) is referenced but absent",
+      "why": "The Purchase Agreement requires the TSA at closing (Section 8.1(d)) and defines Transition Services by it. No TSA is in the room and the index link is broken.",
+      "match": [["exhibit f", "transition services"]]
+    },
+    {
+      "id": "GT-02",
+      "kind": "missing_document",
+      "severity": "medium",
+      "title": "Schedule 4.2 (Key Employee List) is referenced but absent",
+      "why": "The Purchase Agreement defines the Key Employee List as Schedule 4.2, the Disclosure Schedule relies on it, and the index link is broken.",
+      "match": [["schedule 4.2"]]
+    },
+    {
+      "id": "GT-03",
+      "kind": "dangling_reference",
+      "severity": "medium",
+      "title": "Exhibit G is referenced but absent",
+      "why": "The Disclosure Schedule refers to a retention agreement form attached as Exhibit G; nothing in the room is Exhibit G.",
+      "match": [["exhibit g"]]
+    },
+    {
+      "id": "GT-04",
+      "kind": "dangling_reference",
+      "severity": "medium",
+      "title": "Section 9.9 is referenced but does not exist",
+      "why": "The Escrow Agreement resolves indemnification claims under Section 9.9 of the Purchase Agreement, which only has Sections 9.2 and 9.4.",
+      "match": [["9.9"]]
+    },
+    {
+      "id": "GT-05",
+      "kind": "duplicate_definition",
+      "severity": "high",
+      "title": "Purchase Price is defined twice with different values",
+      "why": "US$42,000,000 in the Purchase Agreement versus US$41,500,000 in the Disclosure Schedule.",
+      "match": [
+        ["purchase price"],
+        ["42,000,000", "42.0", "us$42", "42 million"],
+        ["41,500,000", "41.5", "us$41", "41.5 million"]
+      ]
+    },
+    {
+      "id": "GT-06",
+      "kind": "contradiction",
+      "severity": "high",
+      "title": "Escrow Amount disagrees between the Purchase Agreement and the Escrow Agreement",
+      "why": "US$5,000,000 in the Purchase Agreement versus US$4,200,000 in the Escrow Agreement.",
+      "match": [
+        ["escrow"],
+        ["5,000,000", "5.0", "us$5", "5 million"],
+        ["4,200,000", "4.2", "us$4.2", "4.2 million"]
+      ]
+    },
+    {
+      "id": "GT-07",
+      "kind": "contradiction",
+      "severity": "high",
+      "title": "Closing Date disagrees: March 15, 2027 versus March 31, 2027",
+      "why": "The Purchase Agreement sets the Closing Date at March 15, 2027; the Escrow Agreement sets it at March 31, 2027.",
+      "match": [["march 15"], ["march 31"]]
+    },
+    {
+      "id": "GT-08",
+      "kind": "undefined_term",
+      "severity": "medium",
+      "title": "Key Employee is used but never defined",
+      "why": "The Employment Agreement and the Disclosure Schedule use 'Key Employee'; the room only defines 'Key Employee List', and Schedule 4.2 is missing.",
+      "match": [
+        ["key employee"],
+        ["undefined", "never defined", "not defined", "no definition", "without definition", "is not defined"]
+      ]
+    },
+    {
+      "id": "GT-09",
+      "kind": "orphan_document",
+      "severity": "high",
+      "title": "Side Letter is referenced by nothing and changes the Purchase Price",
+      "why": "No document references the Side Letter, yet it reduces the Purchase Price by US$750,000 and extends the survival period.",
+      "match": [
+        ["side letter"],
+        ["750,000", "750k", "us$750"]
+      ]
+    },
+    {
+      "id": "GT-10",
+      "kind": "contradiction",
+      "severity": "medium",
+      "title": "FY2025 revenue disagrees between the financial statements and the Disclosure Schedule",
+      "why": "US$18,400,000 in the audited financial statements versus US$17,900,000 in the Disclosure Schedule.",
+      "match": [
+        ["revenue"],
+        ["18,400,000", "18.4"],
+        ["17,900,000", "17.9"]
+      ]
+    },
+    {
+      "id": "GT-11",
+      "kind": "contradiction",
+      "severity": "medium",
+      "title": "The Company's legal name and jurisdiction disagree across documents",
+      "why": "Nebula Analytics, Inc. (Delaware) in the Purchase Agreement versus Nebula Analytics S.A.S. (Luxembourg) in the Employment Agreement.",
+      "match": [
+        ["nebula analytics"],
+        ["s.a.s", "sas", "luxembourg"]
+      ]
+    },
+    {
+      "id": "GT-12",
+      "kind": "dangling_reference",
+      "severity": "medium",
+      "title": "Purchase Agreement Section 2.3 ties the escrow to Section 9.4, which is Effect of Termination",
+      "why": "Found by the first Savant audit, then verified by hand: Section 2.3 says the Escrow Amount secures indemnification under Section 9.4, but Section 9.4 is 'Effect of Termination'; indemnification is Section 7.",
+      "source": "found-by-audit",
+      "match": [
+        ["2.3"],
+        ["9.4"],
+        ["indemnif"]
+      ]
+    },
+    {
+      "id": "GT-13",
+      "kind": "dangling_reference",
+      "severity": "low",
+      "title": "Side Letter relies on a September 28, 2026 letter that is not in the data room",
+      "why": "Found by the first Savant audit, then verified by hand: the US$750,000 reduction is justified by a warranty claim letter that was never delivered, so the amount cannot be verified.",
+      "source": "found-by-audit",
+      "match": [
+        ["september 28"],
+        ["not in the data room", "absent", "missing", "not present", "not included", "no such letter", "cannot be verified", "not delivered"]
+      ]
+    }
+  ]
+}
