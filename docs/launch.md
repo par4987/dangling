@@ -30,7 +30,7 @@ Everything you need to enter the Contextmaxxing Competition. Fill in the repo UR
 > On the sample room, the regex baseline catches 45% of the 11 planted issues. The rest need
 > the whole corpus read together.
 >
-> Repo: <your repo>
+> Repo: https://github.com/par4987/dangling
 > #BuiltWithSavant #contest
 
 ## 90-second demo script
@@ -64,6 +64,6 @@ Everything you need to enter the Contextmaxxing Competition. Fill in the repo UR
 > impossible with top-k retrieval. Ships a sample room, a ground truth of 11 planted issues, an
 > evaluator and a 41-test suite.
 
-**Repo:** <your public repo URL>
+**Repo:** https://github.com/par4987/dangling
 
 **X post:** <your post URL>

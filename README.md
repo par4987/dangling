@@ -61,7 +61,7 @@ Requires Python 3.10+. **No hard dependencies** (the client is `urllib`; DOCX is
 `zipfile`; PDF needs `pypdf` if you have PDFs).
 
 ```bash
-git clone <this repo> && cd dangling
+git clone https://github.com/par4987/dangling && cd dangling
 export SUBQ_API_KEY=...        # https://console.subq.ai (or put it in a .env file)
 
 # Audit the sample data room (9 documents, deliberate inconsistencies)
