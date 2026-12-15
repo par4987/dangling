@@ -47,8 +47,8 @@ Everything you need to enter the Contextmaxxing Competition. Fill in the repo UR
 | 0:00-0:08 | The data room folder | "This is one M&A data room: nine documents, one deal." |
 | 0:08-0:20 | Scroll a contract with `Exhibit F` highlighted | "A reviewer reads them one at a time. A RAG bot can't answer the key question: does Exhibit F exist at all?" |
 | 0:20-0:35 | `python -m dangling scan examples/data-room --html` and the stats line | "Dangling packs the whole room into a single SubQ Savant request. No chunking, no retrieval." |
-| 0:35-1:05 | The HTML report, zoom on the side letter and the escrow finding | "Eleven issues, each with a severity and a verbatim quote: the escrow amount disagrees, the closing date disagrees, and this side letter is referenced by nothing while it cuts the price." |
-| 1:05-1:20 | `python scripts/eval_findings.py --baseline examples/data-room` | "The regex baseline gets 45% of them. The semantic contradictions need the whole corpus at once." |
+| 0:35-1:05 | The HTML report, zoom on the side letter and the escrow finding | "Sixteen findings, each with a severity and a verbatim quote: the escrow amount disagrees, the closing date disagrees, and this side letter is referenced by nothing while it cuts the price." |
+| 1:05-1:20 | `python scripts/eval_findings.py --baseline examples/data-room` | "The regex baseline gets 38.5% of the ground truth. The semantic contradictions need the whole corpus at once." |
 | 1:20-1:30 | Follow-up question answer + repo URL | "Then ask follow-ups over the same cached context. Built with Savant." |
 
 ## Screenshots to capture
@@ -68,8 +68,8 @@ Everything you need to enter the Contextmaxxing Competition. Fill in the repo UR
 > entire data room - contracts, exhibits, schedules, side letters - into one request and returns
 > dangling references, duplicate definitions, contradictions and orphan documents as structured
 > findings with verbatim evidence. No chunking, no retrieval: proving that an exhibit is absent is
-> impossible with top-k retrieval. Ships a sample room, a ground truth of 11 planted issues, an
-> evaluator and a 41-test suite.
+> impossible with top-k retrieval. Ships a sample room, a ground truth of 13 issues (11 planted
+> plus 2 the audit found), an evaluator and a 41-test suite.
 
 **Repo:** https://github.com/par4987/dangling
 
