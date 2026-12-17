@@ -31,6 +31,9 @@ Everything you need to enter the Contextmaxxing Competition. Fill in the repo UR
 > all 13 ground-truth items, including two the author had not planted. The rest need the whole
 > corpus read together.
 >
+> At 100x the size (409 documents, ~400k tokens) it still finds all 13, in one request, for
+> US$0.048.
+>
 > Repo: https://github.com/par4987/dangling
 > #BuiltWithSavant #contest
 
